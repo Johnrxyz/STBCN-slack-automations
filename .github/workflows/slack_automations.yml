@@ -1,0 +1,58 @@
+name: Slack Automations
+
+on:
+  schedule:
+    # 8:00 PM PHT is 12:00 PM UTC
+    - cron: '0 12 * * *'
+  workflow_dispatch: # Allows manual trigger from GitHub UI
+
+jobs:
+  run-automations:
+    runs-on: ubuntu-latest
+    env:
+      OSD_WEBHOOK_URL: ${{ secrets.OSD_WEBHOOK_URL }}
+      OTM_WEBHOOK_URL: ${{ secrets.OTM_WEBHOOK_URL }}
+      AS_WEBHOOK_URL: ${{ secrets.AS_WEBHOOK_URL }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+
+      - name: Run Everyday Scripts (8 PM PHT)
+        run: |
+          python slack_daily_standup.py
+          python slack_notifier.py
+
+      - name: Run Monday Script (8 PM PHT)
+        run: |
+          # %u returns 1 for Monday
+          if [ "$(date +%u)" = "1" ]; then
+            echo "Today is Monday, running Monday script..."
+            python slack_mon_task_check.py
+          else
+            echo "Skipping Monday script."
+          fi
+
+      - name: Run Wednesday Script (8 PM PHT)
+        run: |
+          # %u returns 3 for Wednesday
+          if [ "$(date +%u)" = "3" ]; then
+            echo "Today is Wednesday, running Wednesday script..."
+            python slack_meeting_notifier.py
+          else
+            echo "Skipping Wednesday script."
+          fi
+
+      - name: Run Friday Script (8 PM PHT)
+        run: |
+          # %u returns 5 for Friday
+          if [ "$(date +%u)" = "5" ]; then
+            echo "Today is Friday, running Friday script..."
+            python slack_fri_task_check.py
+          else
+            echo "Skipping Friday script."
+          fi
