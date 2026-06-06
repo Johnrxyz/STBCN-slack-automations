@@ -3,7 +3,7 @@ import urllib.request
 import os
 
 # Webhook URL for #ops-task-management
-OTM_WEBHOOK_URL = os.environ.get("OTM_WEBHOOK_URL")
+OTM_WEBHOOK_URL = os.environ.get("OSD_WEBHOOK_URL")
 
 # Every Monday 8PM PHT
 
