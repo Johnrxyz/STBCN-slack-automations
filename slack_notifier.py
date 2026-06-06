@@ -3,7 +3,7 @@ import json
 import urllib.request
 import os
 
-AS_WEBHOOK_URL = os.environ.get("OSD_WEBHOOK_URL")
+AS_WEBHOOK_URL = os.environ.get("AS_WEBHOOK_URL")
 
 # Everyday 8PM PHT
 
