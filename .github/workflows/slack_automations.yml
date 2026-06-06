@@ -22,10 +22,18 @@ jobs:
         with:
           python-version: '3.10'
 
-      - name: Run Everyday Scripts (8 PM PHT)
+      - name: Run Notifier Script (Everyday 8 PM PHT)
+        run: python slack_notifier.py
+
+      - name: Run Daily Standup Script (Mon-Fri 8 PM PHT)
         run: |
-          python slack_daily_standup.py
-          python slack_notifier.py
+          # %u returns 1..7 (1=Monday, 5=Friday)
+          if [ "$(date +%u)" -le 5 ]; then
+            echo "Today is a weekday, running daily standup..."
+            python slack_daily_standup.py
+          else
+            echo "Weekend! Skipping daily standup."
+          fi
 
       - name: Run Monday Script (8 PM PHT)
         run: |
