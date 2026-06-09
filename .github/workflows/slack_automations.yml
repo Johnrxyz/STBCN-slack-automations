@@ -2,8 +2,8 @@ name: Slack Automations
 
 on:
   schedule:
-    # 8:00 PM PHT is 12:00 PM UTC
-    - cron: '0 12 * * *'
+    # 8:00 PM PHT is 12:00 PM UTC. Shifted to 11:50 AM UTC to avoid GitHub Actions' massive top-of-the-hour delays.
+    - cron: '50 11 * * *'
   workflow_dispatch: # Allows manual trigger from GitHub UI
 
 jobs:
